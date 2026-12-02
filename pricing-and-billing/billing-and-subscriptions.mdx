@@ -63,6 +63,16 @@ Go to **Settings → Workspace → Subscription** and click **View Invoices** to
 
 **Accepted payment methods:** Credit/debit cards (Visa, Mastercard, Amex), bank transfers (for annual plans on request).
 
+### Updating your billing information
+
+Your billing address appears on your invoices and determines how tax is applied.
+
+1. Go to **Settings → Workspace → Subscription**.
+2. Click **View Billing Info**.
+3. Update the details and click **Save** — changes apply to future invoices.
+
+**India accounts:** enter your **GSTIN** and Gallabox verifies it, then fills in your legal business name and registered address automatically. Those fields stay locked to what's on the GST registration. If you don't have a GST number, tick **I don't have a GST number** to enter the address manually — tax is charged as applicable.
+
 ### Upgrading your plan
 
 1. Go to **Settings → Workspace → Subscription**.
@@ -89,6 +99,21 @@ If your account is using more than the lower plan allows — for example, more u
 - Integrations unique to the higher plan will stop working
 - Your monthly AI credit allowance will decrease
 
+### Buying and reducing add-ons
+
+Add-ons sit on top of what your plan includes, and are billed per unit alongside your subscription. Extra **users** and **channels** are available on Essential and Advanced; **AI credits** are available on all current plans.
+
+1. Go to **Settings → Workspace → Subscription**.
+2. Click **Buy Addons**.
+3. Click **+** or **−** next to an add-on to change the number of units. The price per unit is shown under each add-on.
+4. Click **Proceed to checkout** and complete the payment — the change applies once checkout is done.
+
+**When reducing:** if the add-on is still in use, checkout is blocked and you're shown how many users or channels are active. Remove the extra channel from **Channels**, or the extra user from **Settings → Workspace → Users, Teams & Roles**, then lower the quantity again.
+
+You also can't go below the users and channels your plan already includes — the **−** button stops there. To go lower than that, downgrade your plan.
+
+On Basic, only the AI credits add-on is available — upgrade to Essential or Advanced to add users or channels. Legacy Starter plans don't support add-ons. If your subscription is already **Scheduled for cancellation**, contact support to change add-ons.
+
 ### Canceling your subscription
 
 1. Go to **Settings → Workspace → Subscription** to open the **Plans & Subscription** page.
@@ -104,9 +129,16 @@ You'll receive a confirmation email from our billing partner, **Chargebee** — 
 **What happens when you cancel:**
 
 - You keep access until the end of your current billing period
-- After that, your account moves to a read-only state (no new conversations, no bot flows)
+- After that, your account is **suspended** — read-only, with no new conversations or bot flows
+- While suspended, settling your outstanding invoice restores access automatically
+- After 30 days suspended, the account is **disconnected** and sign-in stops working
 - Data is retained for 30 days after cancellation (contact support to export before deletion)
-- You can reactivate at any time during the retention period
+
+### Reactivating a disconnected account
+
+Once your account is disconnected, reactivation can't be done from inside Gallabox. If you need to reactivate it, contact support with your account details.
+
+If you're still within the 30-day suspended window, you don't need support — settle the outstanding invoice and access returns automatically.
 
 ## Team Billing
 
@@ -140,6 +172,12 @@ Each plan includes a set number of users — **Basic** 3, **Essential** 6, **Adv
 
   <Accordion title="I was charged the wrong amount — what do I do?">
     Check your invoice first at **Settings → Workspace → Subscription → View Invoices**. If it still looks wrong, contact support with your invoice number.
+  </Accordion>
+
+  <Accordion title="How do I stop automatic payments (auto-debit)?">
+    Subscription payments are collected automatically by default. When you first pay by card, your payment provider sets up a mandate for recurring charges, and each renewal is collected against it.
+
+    There's no setting in Gallabox to switch this off. To pay manually instead, contact support — our billing team turns off automatic renewal payments on your account, and you settle each renewal invoice yourself from then on.
   </Accordion>
 </AccordionGroup>
 
