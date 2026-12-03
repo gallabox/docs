@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Gallabox's customer-facing product documentation, published with [Mintlify](https://mintlify.com). No application code — 155 MDX pages, one `docs.json` config, and a flat `images/` asset folder. The audience is Gallabox customers (business owners, marketers, support agents), not developers. Developer API reference lives in a separate site (`api-docs.gallabox.com`), linked as an anchor from `docs.json`.
+Gallabox's customer-facing product documentation, published with [Mintlify](https://mintlify.com). No application code — 155 MDX pages, one `docs.json` config, and a flat `images/` asset folder. The audience is Gallabox customers (business owners, marketers, support agents), not developers — except the **API Reference** tab (`api-reference/`), which is for developers.
+
+`api-reference/openapi.json` is generated in the main repo (`packages/server/openapi/`) and copied here by CI. Never edit it by hand: change the YAML in the main repo instead. Mintlify builds one page per endpoint from it. The four intro pages (`introduction`, `authentication`, `rate-limits`, `errors`) are hand-written MDX. The previous reference (`api-docs.gallabox.com`) stays linked as the **API Docs (Legacy)** anchor until it is retired.
 
 See also `AGENTS.md` for the shared writing-style baseline.
 

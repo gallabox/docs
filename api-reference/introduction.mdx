@@ -1,0 +1,56 @@
+---
+title: "Gallabox Developer API"
+sidebarTitle: "Introduction"
+description: "Send WhatsApp and Instagram messages, keep contacts in sync, work the shared inbox and receive events from your own systems."
+---
+
+<Info>
+
+The Gallabox Developer API lets your systems do what your team does in Gallabox: send WhatsApp and Instagram messages, create and update contacts, assign and resolve conversations, manage templates and broadcasts, and receive events through webhooks.
+
+</Info>
+
+## How the API works
+
+* The API follows REST. URLs name resources, and the method says what to do with them: `GET` reads, `POST` creates or acts, `PATCH` and `PUT` update, `DELETE` removes.
+* Request bodies are JSON. Send `Content-Type: application/json`.
+* Every response is JSON.
+* All requests go to `https://server.gallabox.com` over HTTPS, under `/devapi`.
+
+```bash
+curl https://server.gallabox.com/devapi/me \
+  -H "apiKey: <your API key>" \
+  -H "apiSecret: <your API secret>"
+```
+
+## Key concepts
+
+| Term | What it is | Where to find it |
+| --- | --- | --- |
+| **Account ID** (`accountId`) | Your Gallabox account. Most URLs contain it, as in `/devapi/accounts/{accountId}/contacts`. It must be the account your API key belongs to. | Returned by `GET /devapi/me` (**Account** section) |
+| **Channel ID** (`channelId`) | One connected WhatsApp number, Instagram account, web chat or email inbox. Sending a message needs one. | Returned by `GET /devapi/accounts/{accountId}/channels` (**Channels** section) |
+| **Contact, conversation and message IDs** | 24-character IDs that identify a record. | Returned by the API and included in webhook events |
+
+A few routes have no `{accountId}` in the URL, such as `POST /devapi/messages/whatsapp`. They work the same way; the account comes from the API key.
+
+## Get started
+
+<Columns cols="2">
+
+<Card title="Authentication" href="/api-reference/authentication">
+Create an API key and send it with every request.
+</Card>
+
+<Card title="Rate limits" href="/api-reference/rate-limits">
+How many requests you can make, and what happens when you go over.
+</Card>
+
+<Card title="Errors" href="/api-reference/errors">
+What each status code means and how errors are returned.
+</Card>
+
+<Card title="Webhooks" href="/settings/webhooks">
+Have Gallabox call your URL when something happens in your account.
+</Card>
+
+</Columns>
