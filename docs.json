@@ -23,11 +23,6 @@
         {
           "anchor": "API Docs",
           "icon": "rectangle-api",
-          "href": "/api-reference/introduction"
-        },
-        {
-          "anchor": "API Docs (Legacy)",
-          "icon": "rectangle-api",
           "href": "https://api-docs.gallabox.com"
         },
         {
@@ -505,26 +500,6 @@
               "guide/coexistence-or-cloud-api",
               "guide/mobile-app-beta"
             ]
-          }
-        ]
-      },
-      {
-        "tab": "API Reference",
-        "groups": [
-          {
-            "group": "Get started",
-            "icon": "rocket",
-            "pages": [
-              "api-reference/introduction",
-              "api-reference/authentication",
-              "api-reference/rate-limits",
-              "api-reference/errors"
-            ]
-          },
-          {
-            "group": "Endpoints",
-            "icon": "code",
-            "openapi": "api-reference/openapi.json"
           }
         ]
       }
@@ -2166,10 +2141,6 @@
     {
       "source": "/pricing-and-billing/whatsapp-rate-card",
       "destination": "/pricing-and-billing/whatsapp-pricing/rate-card"
-    },
-    {
-      "source": "/api-reference",
-      "destination": "/api-reference/introduction"
     }
   ],
   "footer": {
