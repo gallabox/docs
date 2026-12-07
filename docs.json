@@ -136,7 +136,7 @@
                 ]
               },
               "whatsapp/channel-configuration",
-              "whatsapp/auto-follow-up",
+              "whatsapp/smart-follow-up",
               {
                 "group": "Messaging",
                 "pages": [
@@ -530,6 +530,10 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/whatsapp/auto-follow-up",
+      "destination": "/whatsapp/smart-follow-up"
+    },
     {
       "source": "/concepts/overview",
       "destination": "/concepts"
