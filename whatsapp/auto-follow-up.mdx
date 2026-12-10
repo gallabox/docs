@@ -1,13 +1,13 @@
 ---
 title: "Auto Follow-up"
-description: "Follow up automatically when a customer goes quiet after your agent's reply — with a canned message, or with short AI-written follow-ups that refer to the chat."
+description: "Follow up automatically when a customer goes quiet after your agent's reply — with a canned message, or with short AI-written follow-ups that refer to the chat. Turn it off for any single chat."
 ---
 
 > **Who can use this?**
 >
 > * Anyone whose team chats with customers on a WhatsApp channel.
-> * Roles: Owners and Admins, and custom roles with permission to manage channels, can turn it on. Agents don't need to do anything.
-> * Plans: **Canned response** mode follows your plan's channel configuration access. **AI follow-up** mode isn't available on every account; if you don't see it, only canned response settings appear.
+> * Roles: Owners and Admins, and custom roles with permission to manage channels, can set it up. Any team member who can reply in a chat can turn follow-ups off or on for that chat.
+> * Plans: **Canned response** mode follows your plan's channel configuration access. **AI follow-up** mode is available on the **Essential**, **Advanced**, **Scale** and **Pro** plans. On other plans it shows an **Upgrade** label.
 
 <Info>
 
@@ -32,8 +32,10 @@ It covers the case where **you** replied and the customer went quiet. For custom
 | What is sent | One message you pick from your canned responses | Up to 3 short messages written by AI from the chat |
 | Refers to the conversation | No — the same message every time | Yes — it reminds the customer of what the agent asked |
 | Skips chats that have ended | No | Yes — if the chat clearly ended, nothing is sent |
-| Log line in the chat | No | Yes — start, each follow-up, and why it stopped |
-| Cost | Normal WhatsApp conversation pricing | WhatsApp pricing plus [AI credits](/pricing-and-billing/ai-wallet) per follow-up |
+| Shows in the chat | The canned message | A banner above the message box, the follow-up status in the side panel, and the follow-up messages |
+| Turn off for one chat | No | Yes |
+| Revival analytics | No | Yes |
+| Cost | Normal WhatsApp message pricing | WhatsApp message pricing plus [AI credits](/pricing-and-billing/ai-wallet) per follow-up |
 
 **Pick AI follow-up** when agents handle varied conversations and a generic "Just checking in" feels robotic. **Pick canned response** when one standard message works for every chat, or you don't want to use AI credits.
 
@@ -90,15 +92,14 @@ Settings are per channel. If you run several WhatsApp numbers, set up each one.
 Follow-ups stop as soon as any of these happen:
 
 * The customer replies
+* A team member [turns off follow-ups for the chat](#turn-off-follow-ups-for-one-chat)
 * The chat is resolved, unassigned, or handed to a bot or AI agent
 * WhatsApp's 24-hour customer service window closes
 * The contact opts out or is blocked
 * Your AI credits run out
-* Auto follow-up is turned off
+* Auto follow-up is turned off for the channel
 * A team member sends a new message — the wait starts again from that message
 * A message is sent through the API or an integration — this stops pending follow-ups but doesn't start new ones
-
-A log line in the chat records why follow-ups stopped.
 
 <Note>
 
@@ -108,10 +109,36 @@ Follow-ups are sent only inside WhatsApp's 24-hour customer service window, and 
 
 ## What agents see
 
-* **Each AI follow-up** appears in the chat like any other message from your business.
-* **A log line** shows when follow-ups started, each one sent, and when and why they stopped.
+In AI follow-up mode, agents can see what's scheduled without leaving the chat:
+
+* **A banner above the message box** shows when the next follow-up goes out if the customer doesn't reply, and changes while the AI is writing it. When follow-ups are off for the chat, it says so and who turned them off.
+* **The side panel** shows the follow-up status for the chat (**Waiting**, **Off** or **Completed**), when the next one is due, and a **Turn off** or **Turn on** button.
+* **Each follow-up** appears in the chat like any other message from your business. Hover over the sender avatar to see that auto follow-up sent it.
 * **The chat stays assigned** to the same team member throughout. When the customer replies, it lands with that agent as normal.
-* **Canned response** mode doesn't add log lines. The canned message appears in the chat when it's sent.
+
+In **Canned response** mode, the canned message appears in the chat when it's sent. There's no banner or side panel status.
+
+## Turn off follow-ups for one chat
+
+Sometimes a chat shouldn't get follow-ups — the customer said they'll call back, or the agent moved the conversation to a call or a meeting. Any team member who can reply in the chat can turn follow-ups off for just that chat, in AI follow-up mode.
+
+<Steps>
+
+<Step title="Turn off">
+Click **Turn off** on the banner above the message box, or in the side panel. Any follow-up that was scheduled is cancelled.
+</Step>
+
+<Step title="Follow-ups stay off until the chat is resolved">
+New messages from your team don't schedule follow-ups for this chat. The banner shows that follow-ups are off until the chat is resolved, and who turned them off. A line in the chat timeline records who turned follow-ups off and when.
+</Step>
+
+<Step title="Turn on again (optional)">
+Click **Turn on** on the banner or in the side panel. If your team sent the last message, the next follow-up is scheduled from that message. Otherwise follow-ups start again after your team's next message. The chat timeline records who turned follow-ups back on.
+</Step>
+
+</Steps>
+
+When the chat is resolved, follow-ups are on again for the next conversation with that customer. You can't turn follow-ups off on a resolved chat.
 
 ## Write instructions for AI
 
@@ -146,11 +173,32 @@ Sound warm and helpful. Remind them of the slot options we shared and ask them t
 * Say it's an automated reminder — it makes the message feel robotic
 * Write long messages or several questions at once — short follow-ups get more replies
 
+## Track chats revived by auto follow-up
+
+In AI follow-up mode, the **Conversations** analytics dashboard shows how many quiet chats came back after a follow-up.
+
+The **Revived by Auto Follow-up** card shows:
+
+* **Chats followed up** — chats that got at least one AI follow-up in the period.
+* **Chats revived** — the customer replied within 24 hours of the last follow-up, before your team sent another message.
+* **Revival rate** — chats revived divided by chats followed up.
+
+The **Top 10 Agents** table also has a **Revived by follow-up** column. A revived chat counts for the agent the chat was assigned to when its first follow-up went out, even if it's reassigned later.
+
+A reply doesn't count as a revival if a team member turned follow-ups off for the chat, the 24-hour window had closed, or the follow-up wasn't delivered.
+
+<Note>
+
+Revival counts replies that came after a follow-up, not replies caused by it. Some of those customers would have replied anyway. Canned response follow-ups aren't tracked yet.
+
+</Note>
+
 ## Auto follow-up and auto resolve
 
 If you also use [Auto resolve chat](/whatsapp/channel-configuration#auto-resolve-chat):
 
 * **AI follow-up** — auto resolve never closes a chat while follow-ups are pending. Its countdown starts again after the last follow-up is sent or follow-ups stop on their own.
+* **Turned off for one chat** — auto resolve keeps its normal countdown from the last message, as if follow-ups had never been scheduled. Turning follow-ups off doesn't start the countdown again from zero.
 * **Canned response** — if both are set to the same number of minutes, the auto resolve countdown starts when the follow-up is sent, not from the agent's reply.
 
 ## FAQs
@@ -162,7 +210,14 @@ It's now called **Auto follow-up**, in the same place. If you used re-engagement
 </Accordion>
 
 <Accordion title="Why didn't an AI follow-up go out?">
-Open the chat and look for the auto follow-up log line. It shows why follow-ups stopped — for example the customer replied, the 24-hour window closed, the conversation had ended, or your AI credits ran out. Also check that the agent's message was sent from the Inbox and the chat was assigned to a team member.
+Open the chat and check the banner and the side panel. If follow-ups are off for the chat, they show who turned them off. Otherwise check that:
+
+* the agent's message was sent from the Inbox
+* the chat is open and assigned to a team member
+* the customer's last message was less than 24 hours ago
+* your account has AI credits left
+
+If the conversation had clearly ended, the AI sends nothing.
 </Accordion>
 
 <Accordion title="Does it work on chats handled by a bot or AI agent?">
@@ -174,7 +229,7 @@ AI follow-ups are sent as messages from your business, like your agents' message
 </Accordion>
 
 <Accordion title="I don't see the AI follow-up option.">
-AI follow-up isn't available on every account. Contact your account manager to check whether it can be enabled for you.
+AI follow-up is available on the Essential, Advanced, Scale and Pro plans. On other plans the option shows an **Upgrade** label. Contact your account manager to upgrade.
 </Accordion>
 
 <Accordion title="How much does it cost?">

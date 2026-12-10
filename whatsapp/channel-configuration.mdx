@@ -102,7 +102,7 @@ Follows up automatically when an agent has messaged a customer and the customer 
 
 Under **How should we follow up?**, pick **Canned response** to send one message from your canned responses, or **AI follow-up** to have AI write up to 3 short follow-ups from the chat. AI follow-ups use [AI credits](/pricing-and-billing/ai-wallet).
 
-Auto follow-up works only on open chats assigned to a team member, and only inside WhatsApp's 24-hour customer service window. See [Auto follow-up](/whatsapp/auto-follow-up) for every setting, how AI follow-ups work, and example instructions for AI.
+Auto follow-up works only on open chats assigned to a team member, and only inside WhatsApp's 24-hour customer service window. In AI follow-up mode, team members can also turn follow-ups off for a single chat. See [Auto follow-up](/whatsapp/auto-follow-up) for every setting, how AI follow-ups work, and example instructions for AI.
 
 ### Auto resolve chat
 
@@ -112,7 +112,7 @@ Resolves a conversation automatically when a team member replied and the custome
 * It only resolves conversations assigned to a person. Messages sent by a bot don't start the countdown, so it never closes a chat a bot is handling. For bots, see [Bot wait time and drop-off](/ai-agents-and-bots/bots/wait-time-and-drop-off).
 * Messages sent through the API, an integration, or a workflow don't start the countdown either. Only replies sent from the Inbox, the WhatsApp Business app, or an auto follow-up do.
 * If **Auto follow-up** is on in **Canned response** mode and set to the same number of minutes, a team member's reply doesn't start the countdown. It starts when the follow-up is sent.
-* If **Auto follow-up** is on in **AI follow-up** mode, auto resolve never closes a chat while follow-ups are still pending. The countdown starts again after the last follow-up is sent or the follow-ups stop on their own.
+* If **Auto follow-up** is on in **AI follow-up** mode, auto resolve never closes a chat while follow-ups are still pending. The countdown starts again after the last follow-up is sent or the follow-ups stop on their own. If a team member turns follow-ups off for a chat, the countdown keeps running from the last message.
 
 ### Failed message email alert
 
