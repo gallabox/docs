@@ -7,7 +7,7 @@ description: "Turn on Seamless Messaging for a WhatsApp number, and reply to cus
 > Admins turn Seamless Messaging on or off for a WhatsApp number. Once it's on, every agent who can reply in the inbox can use it.
 
 <Info>
-  **Seamless Messaging** keeps the reply box open after the 24-hour window closes, so agents can keep replying to customers without picking a template. To learn how it works and what to use it for, see [Understanding Seamless Messaging](/guide/seamless-messaging).
+  **Seamless Messaging** keeps the reply box open for up to 15 days after the 24-hour window closes, so agents can keep replying to customers without picking a template. It works for customers who have messaged your WhatsApp number at least once. To learn how it works and what to use it for, see [Understanding Seamless Messaging](/guide/seamless-messaging).
 </Info>
 
 ## Turn on Seamless Messaging
@@ -34,7 +34,7 @@ description: "Turn on Seamless Messaging for a WhatsApp number, and reply to cus
 | :-- | :-- |
 | **Off** | Seamless Messaging isn't on. After 24 hours, agents continue with an approved template, as before. |
 | **Getting ready** | Gallabox is setting it up. The inbox works as before until it's ready. |
-| **On** | Your team can reply to any customer, anytime, from the inbox. |
+| **On** | Your team can reply from the inbox to customers who messaged you in the last 16 days. See [Who you can reply to](#who-you-can-reply-to). |
 | **Setup didn't complete** | Gallabox couldn't finish setting it up for this number, so it stays off. Reach out to [support@gallabox.com](mailto:support@gallabox.com) for help. |
 
 ### Turn off Seamless Messaging
@@ -43,9 +43,29 @@ On the **Seamless Messaging** card, turn the switch off. After 24 hours, agents 
 
 ---
 
+## Who you can reply to
+
+Seamless Messaging works for a customer when both of these are true:
+
+- **The customer has messaged your WhatsApp number at least once.** You can't use it to start a new conversation.
+- **The customer's last message was within the last 16 days.** That's the 24-hour window, plus 15 more days.
+
+Each time the customer messages you, the 16 days start again.
+
+| Customer | What happens in the reply box |
+| :-- | :-- |
+| Messaged you in the last 24 hours | Reply as normal. Seamless Messaging isn't needed. |
+| Last messaged 1 to 16 days ago | Reply with Seamless Messaging. |
+| Last messaged more than 16 days ago | The reply box locks. Send an approved template to continue. |
+| Has never messaged you | The reply box locks, with a note that the customer hasn't messaged you yet. Send an approved template to start the conversation. |
+
+The check is per WhatsApp number. If a customer messaged one of your numbers but not another, Seamless Messaging works only on the number they messaged.
+
+---
+
 ## Reply after 24 hours
 
-When a customer hasn't messaged in the last 24 hours, the reply box looks the same as usual. A few signs show that the window has closed:
+When a customer last messaged between 24 hours and 16 days ago, the reply box looks the same as usual. A few signs show that the window has closed:
 
 - A **⚡ Seamless** badge in the reply box toolbar.
 - A **24h window closed** label showing the customer's last reply date.
@@ -87,6 +107,12 @@ A message that doesn't reach the customer shows **Not delivered** with the reaso
   </Accordion>
   <Accordion title="What happens when the customer replies?">
     The 24-hour window opens again, and messages go out as normal WhatsApp replies, without the closing line. If the customer replies while an agent is typing, the text the agent typed is kept.
+  </Accordion>
+  <Accordion title="Why is the reply box locked for this customer?">
+    Either the customer has never messaged this WhatsApp number, or their last message was more than 16 days ago. Send an approved template. When the customer replies, the reply box opens again. See [Who you can reply to](#who-you-can-reply-to).
+  </Accordion>
+  <Accordion title="Can I use Seamless Messaging to message new contacts?">
+    No. The customer must have messaged your WhatsApp number at least once. To reach a new contact, send an approved template.
   </Accordion>
   <Accordion title="Can I still send templates after 24 hours?">
     Yes. **Send Template** stays in the reply box, so you can send any approved template as before.
