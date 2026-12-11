@@ -216,6 +216,7 @@
                   "whatsapp/unsupported-messages",
                   "whatsapp/message-error-codes",
                   "whatsapp/appeal-a-restriction",
+                  "whatsapp/business-username",
                   "whatsapp/customer-identity-bsuid"
                 ]
               }
