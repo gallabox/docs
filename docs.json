@@ -123,6 +123,7 @@
                 "pages": [
                   "whatsapp/connect-your-whatsapp",
                   "whatsapp/migrate-from-business-app",
+                  "whatsapp/migrate-from-another-provider",
                   {
                     "group": "Coexistence",
                     "pages": [
