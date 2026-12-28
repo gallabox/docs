@@ -2,7 +2,7 @@
 title: "Max price (beta)"
 sidebarTitle: "Max price"
 tag: "Beta"
-description: "Decide the most you'll pay for each marketing message, and plan your campaigns around your own budget."
+description: "Improve delivery of your WhatsApp marketing messages to your valuable customers by choosing the most you'll pay for each message."
 ---
 
 > **Who can use this?**
@@ -10,7 +10,13 @@ description: "Decide the most you'll pay for each marketing message, and plan yo
 > * Owners, Admins, and roles with WhatsApp Templates access.
 > * Max price is in beta. If you don't see it when you create a Marketing template, it isn't available on your account or channel yet.
 
-Max price lets you plan delivery around your campaign budget. You decide the most you'll pay for each marketing message, and the fixed [rate card](/pricing-and-billing/whatsapp-pricing/rate-card) price no longer applies to that template.
+You know which customers are valuable to you. Max price lets you put more behind the marketing messages you send them, so you can improve delivery where it matters and spend less elsewhere.
+
+You decide the most you'll pay for each message. The fixed [rate card](/pricing-and-billing/whatsapp-pricing/rate-card) price no longer applies to that template.
+
+<Frame caption="A higher max price can reach more of your customers. It improves your chances of delivery, but doesn't guarantee it.">
+  <video src="/images/max-price-how-it-works.mp4" autoPlay loop muted playsInline controls className="w-full aspect-video" />
+</Frame>
 
 <Check>
 **Already sending through our API or an integration?** Nothing changes. The API payload is the same as before. Send the template as you do today, and its max price is applied for you.
@@ -28,19 +34,29 @@ Say your max price is ₹1.15. One message might cost you ₹1.15 and the next �
 
 ## Why use max price
 
-With a fixed rate, every customer costs the same to reach. But a repeat buyer is usually worth more to you than someone who signed up once and never came back.
+**Reach more of your valuable customers.** With a fixed rate, every customer in a country costs the same to reach. But a repeat buyer is usually worth more to you than someone who signed up once and never came back. Max price lets you spend accordingly.
 
-Max price lets you spend accordingly. If the usual rate is ₹1, you could start like this:
+If the usual rate is ₹1, you could start like this:
 
 | Who you're messaging | Max price | What you're aiming for |
 | --- | --- | --- |
-| High-value customers | ₹1.15 | Reach as many of them as possible |
+| Your valuable customers | ₹1.15 | Reach as many of them as possible |
 | Everyone else | ₹1.00 | Stay close to what you spend today |
-| Lower-value or inactive customers | ₹0.85 | Keep the cost down, even if fewer messages get delivered |
+| Inactive customers | ₹0.85 | Keep the cost down, even if fewer messages get delivered |
 
-See how each one does, then move the price up or down. Because you know the most each message can cost, you also know the most a campaign can cost before you send it.
+**Plan your campaign budget.** You know the most each message can cost, so you also know the most a campaign can cost before you send it.
 
-A higher price improves your chances of delivery. It doesn't guarantee it.
+## Start with your valuable customers
+
+Try max price on one campaign first:
+
+1. **Choose who counts as valuable for your business.** For example, repeat buyers, big spenders, or people about to renew.
+2. **[Duplicate a Marketing template](/whatsapp/templates/manage-templates#duplicate-a-template)** that already works for you.
+3. **Set a max price slightly above your country rate** on the copy, and submit it for approval. The [steps below](#how-to-set-a-max-price) show you how.
+4. **Send it to that group only.**
+5. **Compare delivery** with your last campaign to a similar group, then move the price up or down.
+
+Templates need approval before you can send them, so set this up ahead of your next campaign.
 
 ## How to set a max price
 
@@ -54,7 +70,7 @@ Go to **WhatsApp → Templates** and click **Create New Template**. Write your m
 Under **Where are most of your customers?**, pick a country. This price also covers every other country, until you give one its own price. You can't switch the main country after the template is created.
 </Step>
 <Step title="Pick a price using the estimate">
-Start with the **Country rate**, or choose a lower, higher, or **Custom price**. **Meta delivery estimate** shows roughly what share of your messages may be delivered at that price, so you can compare before you save.
+For your valuable customers, start slightly above the **Country rate**. You can also choose the country rate, a lower price, or a **Custom price**. **Meta delivery estimate** shows roughly what share of your messages may be delivered at that price, so you can compare before you save.
 </Step>
 <Step title="Save it">
 Click **Add max price** and confirm. If you message customers in other countries, click **Customise price for another country** and add a price for each.
@@ -101,7 +117,7 @@ You can't change the price while a broadcast using that template is scheduled or
 
 <AccordionGroup>
 <Accordion title="What price should I start with?">
-The **Country rate**. Send to a small group, check how many messages were delivered, then adjust the price from there.
+For your valuable customers, slightly above the **Country rate**. For everyone else, the country rate itself. Send one campaign, check how many messages were delivered, then adjust the price from there.
 </Accordion>
 <Accordion title="Why were fewer messages delivered than I expected?">
 Your price may be too low for that country. Try raising it, or give the country its own price. Messages can fail for other reasons too, and Template Analytics lists them.
