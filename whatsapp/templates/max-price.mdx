@@ -1,0 +1,122 @@
+---
+title: "Max price (beta)"
+sidebarTitle: "Max price"
+tag: "Beta"
+description: "Control the delivery and budget of your WhatsApp campaigns by setting the most you'll pay for each marketing message."
+---
+
+> **Who can use this?**
+>
+> * Owners, Admins, and roles with WhatsApp Templates access.
+> * WhatsApp channels connected through Gallabox and set up for Meta's Marketing Messages API.
+> * Max price is in beta. If you don't see it when you create a Marketing template, it isn't available on your account yet.
+
+Max price is the most you'll pay for each delivered marketing message. Set it higher to increase delivery, or lower to reduce your spend.
+
+You set it on each Marketing template, so every campaign can have its own price. It replaces the [rate card](/pricing-and-billing/whatsapp-pricing/rate-card) price for that template, and each message costs you your max price or less.
+
+<Frame caption="A higher price improves your chances of delivery, but doesn't guarantee it.">
+  <img src="/images/max-price-how-it-works.gif" alt="A lower max price reaches fewer customers, the standard rate reaches more, and a higher max price reaches the most." />
+</Frame>
+
+For example, if the usual rate is ₹1:
+
+| Campaign | What matters most | Max price |
+| --- | --- | --- |
+| Festive sale or product launch | Reaching as many people as you can | ₹1.15 |
+| Regular update | A balance of delivery and budget | ₹1.00 |
+| Large send on a tight budget | Spending less, even if fewer messages get delivered | ₹0.85 |
+
+<Warning>
+Prices on this page are examples. Yours will depend on the country and your account.
+</Warning>
+
+<Check>
+**Nothing changes in how you send.** Broadcasts, sequences, bots, the inbox, integrations, and the API all use the template's max price.
+</Check>
+
+## Try it on your next campaign
+
+Allow time for template approval before you send.
+
+<Steps>
+<Step title="Duplicate the template for your campaign">
+Go to **WhatsApp → Templates** and [duplicate a Marketing template](/whatsapp/templates/manage-templates#duplicate-a-template) that already works, or create a new one. You can't add a max price to a template you've already submitted.
+</Step>
+<Step title="Set the max price">
+Scroll down and click **Set max price**. Under **Where are most of your customers?**, pick your main country. You can't change it later.
+
+Then pick a price: above the **Country rate** to increase delivery, or below it to reduce your spend. Check the [delivery estimate](#read-the-delivery-estimate) beside it. Click **Add max price** and confirm.
+</Step>
+<Step title="Submit and send">
+Click **Submit for approval**. Once it's approved, send it as usual.
+</Step>
+<Step title="Compare and adjust">
+Compare delivery and cost with a similar past campaign, then raise or lower the price.
+</Step>
+</Steps>
+
+### Read the delivery estimate
+
+**Meta delivery estimate** changes as you pick a price. If it shows **70–75%**, Meta expects about 70 to 75 of every 100 messages to be delivered at that price.
+
+The bar below it compares your price with the country rate. **Green** means more messages delivered, and **red** means fewer. It's an approximate figure based on Meta's recent data for that country.
+
+### Set prices for other countries
+
+Your main country's price applies to every country. To set a different one, click **Customise price for another country**. Gallabox uses the customer's phone number to pick the right price.
+
+### Set prices for different customer groups
+
+Optional. If you use [segments](/contacts/segments), such as VIP or inactive customers, give each one its own copy of the template with its own max price. Then choose that segment when you create the broadcast.
+
+## Send it in a broadcast
+
+Create your broadcast as usual. In step 3, **Schedule Broadcast**, a blue box shows the most it can cost:
+
+> This broadcast to 79 contacts will cost at most ₹78.4154
+
+That's **number of contacts × max price**. If the template has prices for several countries, the highest one is used. Hover over **ⓘ** to see them all.
+
+## Use it with integrations or the API
+
+You control the price in Gallabox, not in your integration or code.
+
+1. Set a max price on your template in Gallabox and get it approved.
+2. Choose that template in your integration, or use its name in your API call. If you duplicated a template, use the new name. The rest of the API payload stays the same.
+
+To increase delivery or reduce your spend later, [change the price](#change-or-remove-the-price) in Gallabox. Your upcoming messages will use it, with nothing to update in your integration or code.
+
+## Check your results
+
+You'll see message statuses, such as delivered, read, and failed:
+
+* **For a template:** in **WhatsApp → Templates**, find the template and click **View analytics**. See [Template Analytics](/reports-and-analytics/template-analytics).
+* **For a broadcast:** open the broadcast. See [Broadcast analytics](/whatsapp/broadcasts/broadcast-analytics).
+
+## Change or remove the price
+
+Open the template and scroll down to **Max price**.
+
+* **Change:** click the edit icon. If a broadcast using the template is scheduled or sending, wait for it to finish or cancel it first.
+* **Remove:** click the delete icon. The template returns to the standard rate within an hour, and you can't add a max price to it again.
+
+## FAQs
+
+<AccordionGroup>
+<Accordion title="Why were fewer messages delivered than I expected?">
+Your price may be too low for that country, so try raising it. Messages can fail for other reasons too, and Template Analytics lists them.
+</Accordion>
+<Accordion title="Does it work with Utility or Authentication templates?">
+No, only Marketing templates.
+</Accordion>
+<Accordion title="Why isn't a country in the list?">
+Max price isn't available everywhere. The United States, for example, isn't supported.
+</Accordion>
+</AccordionGroup>
+
+## Related Articles
+
+* [Custom marketing](/whatsapp/templates/custom-marketing)
+* [Manage templates](/whatsapp/templates/manage-templates)
+* [Message Credits](/pricing-and-billing/message-credits)
