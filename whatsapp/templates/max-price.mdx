@@ -1,0 +1,130 @@
+---
+title: "Max price (beta)"
+sidebarTitle: "Max price"
+tag: "Beta"
+description: "Decide the most you'll pay for each marketing message, and plan your campaigns around your own budget."
+---
+
+> **Who can use this?**
+>
+> * Owners, Admins, and roles with WhatsApp Templates access.
+> * Max price is in beta. If you don't see it when you create a Marketing template, it isn't available on your account or channel yet.
+
+Max price lets you plan delivery around your campaign budget. You decide the most you'll pay for each marketing message, and the fixed [rate card](/pricing-and-billing/whatsapp-pricing/rate-card) price no longer applies to that template.
+
+<Check>
+**Already sending through our API or an integration?** Nothing changes. The API payload is the same as before. Send the template as you do today, and its max price is applied for you.
+</Check>
+
+<Warning>
+Prices on this page are examples. Yours will depend on the country and your account.
+</Warning>
+
+## What is max price
+
+It's a price limit you set on a Marketing template. For every message that gets delivered, you pay that price or less. You never pay more, and you don't pay for messages that aren't delivered.
+
+Say your max price is ₹1.15. One message might cost you ₹1.15 and the next ₹1.05.
+
+## Why use max price
+
+With a fixed rate, every customer costs the same to reach. But a repeat buyer is usually worth more to you than someone who signed up once and never came back.
+
+Max price lets you spend accordingly. If the usual rate is ₹1, you could start like this:
+
+| Who you're messaging | Max price | What you're aiming for |
+| --- | --- | --- |
+| High-value customers | ₹1.15 | Reach as many of them as possible |
+| Everyone else | ₹1.00 | Stay close to what you spend today |
+| Lower-value or inactive customers | ₹0.85 | Keep the cost down, even if fewer messages get delivered |
+
+See how each one does, then move the price up or down. Because you know the most each message can cost, you also know the most a campaign can cost before you send it.
+
+A higher price improves your chances of delivery. It doesn't guarantee it.
+
+## How to set a max price
+
+Your WhatsApp channel needs to be connected through Gallabox and set up for Meta's Marketing Messages API. If it isn't set up, Gallabox tells you on the template page.
+
+<Steps>
+<Step title="Create a Marketing template">
+Go to **WhatsApp → Templates** and click **Create New Template**. Write your message, then scroll down and click **Set max price**.
+</Step>
+<Step title="Choose your main country">
+Under **Where are most of your customers?**, pick a country. This price also covers every other country, until you give one its own price. You can't switch the main country after the template is created.
+</Step>
+<Step title="Pick a price using the estimate">
+Start with the **Country rate**, or choose a lower, higher, or **Custom price**. **Meta delivery estimate** shows roughly what share of your messages may be delivered at that price, so you can compare before you save.
+</Step>
+<Step title="Save it">
+Click **Add max price** and confirm. If you message customers in other countries, click **Customise price for another country** and add a price for each.
+</Step>
+<Step title="Submit the template">
+Click **Submit for approval**. Once it's approved, it's ready to send.
+</Step>
+</Steps>
+
+You can spot these templates by the **Max price** tag next to their name.
+
+### Use different prices for different customers
+
+**In different countries:** add a price for each country on the same template. For example, ₹1.15 for India and ₹4.00 for the United Arab Emirates. Gallabox picks the right one from the customer's phone number.
+
+**In the same country:** use one template per customer group for now. [Duplicate the template](/whatsapp/templates/manage-templates#duplicate-a-template), give the copy its own max price, and submit it for approval.
+
+## Send it in a broadcast
+
+You create a broadcast the same way as always. The only difference in the template picker is the **Max price** tag.
+
+On the **Schedule Broadcast** step, Gallabox works out the most the broadcast can cost from your segment or Excel list. For example:
+
+> This broadcast to 79 contacts will cost at most ₹78.4154, based on the template's max price. Meta may charge less.
+
+That's 79 contacts × ₹0.9926. Hover over the **ⓘ** next to the amount to see the price for each country. If your template has more than one country price, the total uses the highest one, so your actual cost can be lower.
+
+Sequences, bots, the inbox, integrations, and the API use the template's max price too. You don't set it again anywhere.
+
+## Check your results
+
+For now, results are message statuses, such as delivered, read, and failed. You can see them in two places:
+
+* **For one template:** go to **WhatsApp → Templates**, search for the template, and click **View analytics**. This opens [Template Analytics](/reports-and-analytics/template-analytics) for that template.
+* **For one broadcast:** open the broadcast to see its [message statuses](/whatsapp/broadcasts/broadcast-analytics).
+
+## Change the price
+
+Open the template, scroll down to **Max price**, and click the edit icon. You'll see this section only on templates that already have a max price.
+
+You can't change the price while a broadcast using that template is scheduled or sending. Wait for it to finish, or cancel it first.
+
+## FAQs
+
+<AccordionGroup>
+<Accordion title="What price should I start with?">
+The **Country rate**. Send to a small group, check how many messages were delivered, then adjust the price from there.
+</Accordion>
+<Accordion title="Why were fewer messages delivered than I expected?">
+Your price may be too low for that country. Try raising it, or give the country its own price. Messages can fail for other reasons too, and Template Analytics lists them.
+</Accordion>
+<Accordion title="Can I add a max price to a template I already have?">
+Not directly. Duplicate the template and set the price on the copy.
+</Accordion>
+<Accordion title="Can I remove a max price?">
+Yes. Open the template, scroll down to **Max price**, and click the delete icon. The template goes back to the standard rate within an hour. You can't add a max price to it again, so duplicate it if you change your mind.
+</Accordion>
+<Accordion title="Do I need to change my API calls or integrations?">
+No. The payload hasn't changed.
+</Accordion>
+<Accordion title="Does it work with Utility or Authentication templates?">
+No, only Marketing templates.
+</Accordion>
+<Accordion title="Why isn't a country in the list?">
+Max price isn't available everywhere. The United States, for example, isn't supported.
+</Accordion>
+</AccordionGroup>
+
+## Related Articles
+
+* [Custom marketing](/whatsapp/templates/custom-marketing)
+* [Manage templates](/whatsapp/templates/manage-templates)
+* [Message Credits](/pricing-and-billing/message-credits)

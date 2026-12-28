@@ -150,7 +150,8 @@
                       "whatsapp/templates/carousel-templates",
                       "whatsapp/templates/limited-time-offer",
                       "whatsapp/templates/product-marketing",
-                      "whatsapp/templates/authentication"
+                      "whatsapp/templates/authentication",
+                      "whatsapp/templates/max-price"
                     ]
                   },
                   {
