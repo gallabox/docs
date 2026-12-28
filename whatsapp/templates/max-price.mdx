@@ -11,7 +11,7 @@ description: "Choose more reach or lower cost for each campaign by setting the m
 > * WhatsApp channels connected through Gallabox and set up for Meta's Marketing Messages API.
 > * Max price is in beta. If you don't see it when you create a Marketing template, it isn't available on your account yet.
 
-Max price is the most you'll pay for each delivered marketing message. Set it higher to reach more people, or lower to spend less.
+Max price is the most you'll pay for each delivered marketing message. Set it higher to increase your reach, or lower to reduce your bill.
 
 You set it on each Marketing template, so every campaign can have its own price. It replaces the [rate card](/pricing-and-billing/whatsapp-pricing/rate-card) price for that template, and each message costs you your max price or less.
 
@@ -32,7 +32,7 @@ Prices on this page are examples. Yours will depend on the country and your acco
 </Warning>
 
 <Check>
-**Nothing changes in how you send.** Broadcasts, sequences, bots, the inbox, integrations, and the API all use the template's max price, and the API payload stays the same. If you duplicated a template, use the new template's name in your workflow or API call.
+**Nothing changes in how you send.** Broadcasts, sequences, bots, the inbox, integrations, and the API all use the template's max price.
 </Check>
 
 ## Try it on your next campaign
@@ -77,6 +77,15 @@ Create your broadcast as usual. In step 3, **Schedule Broadcast**, a blue box sh
 > This broadcast to 79 contacts will cost at most ₹78.4154
 
 That's **number of contacts × max price**. If the template has prices for several countries, the highest one is used. Hover over **ⓘ** to see them all.
+
+## Use it with integrations or the API
+
+You control the price in Gallabox, not in your integration or code.
+
+1. Set a max price on your template in Gallabox and get it approved.
+2. Choose that template in your integration, or use its name in your API call. If you duplicated a template, use the new name. The rest of the API payload stays the same.
+
+To reduce your bill or increase your reach later, [change the price](#change-or-remove-the-price) in Gallabox. Your upcoming messages will use it, with nothing to update in your integration or code.
 
 ## Check your results
 
