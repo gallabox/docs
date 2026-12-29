@@ -64,7 +64,7 @@ Links between pages are always root-relative and extensionless (`/whatsapp/templ
 
 ## Writing
 
-Follow the style rules in `AGENTS.md`: active voice, second person, one idea per sentence, sentence case headings, **bold** for UI labels, backticks for file names and paths.
+Follow the style rules in `AGENTS.md`: active voice, second person, one idea per sentence, Title Case headings (sentence case for step and FAQ titles), **bold** for UI labels, backticks for file names and paths.
 
 Beyond that:
 
