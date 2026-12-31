@@ -23,7 +23,7 @@
 
 - Use active voice and second person ("you")
 - Keep sentences concise — one idea per sentence
-- Use sentence case for headings
+- Use Title Case for headings (`## Before You Start`). Use sentence case for step and FAQ titles
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, and code references
 
