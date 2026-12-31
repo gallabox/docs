@@ -1,13 +1,14 @@
 ---
 title: "API Keys"
-description: "Create, manage, and delete the API keys that let external systems connect to your Gallabox account."
+description: "Create, rotate, disable, and delete the API keys that let external systems connect to your Gallabox account."
 ---
 
 > **Who can use this?**
 >
 > * Gallabox users who need to connect Gallabox to an external system, or to a developer who is building one.
 > * Roles: Owners and Admins. Custom Roles with the "Can view and manage webhooks, API keys" permission (Developer modules) can also create and manage API keys.
-> * Two-factor authentication is required every time you create a key, even if you have already verified in this session.
+> * Owners and Admins can rotate the secret of any key on the account. Other users can rotate only the keys they created.
+> * Two-factor authentication is required every time you create a key, rotate its secret, or enable a disabled key, even if you have already verified in this session.
 
 <Info>
 
@@ -39,13 +40,16 @@ The API Keys page is hidden on accounts that have only Instagram channels connec
 
 The list shows every key on the account:
 
-| Column         | What it shows                                                        |
-| -------------- | -------------------------------------------------------------------- |
-| **Name**       | The label you gave the key                                            |
-| **API Key**    | The key's public identifier — hover to copy it                       |
-| **Created by** | The Gallabox user who created the key                                 |
-| **Created At** | Date and time the key was created                                     |
-| **Action**     | **Edit** the key's name and permissions, or **Delete** it             |
+| Column            | What it shows                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| **Name**          | The label you gave the key                                                                     |
+| **API Key**       | The key's public identifier — hover to copy it                                                 |
+| **Status**        | **Active**, **Expired** (the secret has passed its expiry date), or **Disabled**               |
+| **Secret expiry** | How many days are left before the secret expires. It turns red in the last 7 days. Hover to see the exact date and time |
+| **Last used**     | Date and time the key was last used                                                            |
+| **Created by**    | The Gallabox user who created the key                                                          |
+| **Created At**    | Date and time the key was created                                                              |
+| **Action**        | **Edit**, **Rotate secret**, **Disable** or **Enable**, and **Delete**                         |
 
 ## Before you start
 
@@ -94,7 +98,7 @@ Copy both now and store them safely, then tick the confirmation box and click **
 
 <Warning>
 
-**The secret key is shown once and never again.** If you lose it, there is no way to see it later — you have to delete the key and create a new one, then update every system that was using the old key.
+**The secret key is shown once and never again.** If you lose it, there is no way to see it later. [Rotate the secret](#rotate-a-secret) to get a new one, then update every system that uses the key.
 
 </Warning>
 
@@ -116,16 +120,78 @@ If a developer asks you for "full access" to save time, ask them which endpoints
 
 </Tip>
 
-## Edit or delete a key
+## When a secret expires
+
+A secret expires **180 days** after the key is created or its secret is last rotated. Keys whose secret has never been rotated may have an earlier date. The **Secret expiry** column always shows the actual date.
+
+After the secret expires, Gallabox rejects every request that uses it, and the key's **Status** shows **Expired**. The key is not deleted. [Rotate the secret](#rotate-a-secret) to get a new one and the key works again.
+
+Gallabox emails the account's Owners and Admins, and the person who created the key, **30, 14 and 7 days** before a secret expires. Owners and Admins get one email that lists every key that is due. The person who created a key gets the keys they created.
+
+## Rotate a secret
+
+Rotating replaces a key's secret with a new one. The API key, its name and its permissions stay the same, so you only update the secret in the systems that use it. Rotate before the secret expires, if you lose the secret, or if you think someone else has it.
+
+The key's creator can rotate it, and so can any Owner or Admin on the account.
+
+<Steps>
+
+<Step title="Choose Rotate secret">
+Go to **Settings** → **Developer** → **API Keys**. In the **Action** menu of the key, click **Rotate secret**.
+
+A disabled key has no **Rotate secret** option. Enable it first.
+</Step>
+
+<Step title="Decide when the old secret stops working">
+The confirmation tells you when the old secret stops working. By default it keeps working for **24 hours**, so you can update your systems without any downtime.
+
+Tick **Revoke the old secret immediately** if the old secret may have been exposed. The old secret then stops working as soon as you rotate.
+
+Click **Rotate**.
+</Step>
+
+<Step title="Verify your identity">
+Complete two-factor verification.
+</Step>
+
+<Step title="Copy the new secret">
+Gallabox shows the new secret once. Copy it, store it safely, and update every system that uses this key.
+</Step>
+
+</Steps>
+
+The old secret stops working sooner than 24 hours in these cases:
+
+* **The secret has already expired.** The old secret stops working immediately.
+* **The secret expires within the next 24 hours.** The old secret stops working at its expiry date.
+* **You rotated this key less than 24 hours ago.** Rotating again stops the secret from before the last rotation immediately.
+
+<Note>
+
+If you rotate a key that someone else created, the new secret is shown only to you. The confirmation names the person who created the key. Share the new secret with them safely, because the systems they set up use it.
+
+</Note>
+
+<Warning>
+
+An AI assistant connected through [MCP](/mcp/overview) with this key keeps working only until the old secret stops working. Connect it again after you rotate.
+
+</Warning>
+
+## Edit, disable or delete a key
 
 From the **Action** menu on any row:
 
 * **Edit** — change the key's name or its permissions. The API key and secret stay the same, so connected systems keep working.
+* **Disable** — stop the key without deleting it. Requests using the key fail until you enable it again. Disabling does not ask for verification, so you can act fast if a key leaks.
+* **Enable** — turn a disabled key back on. Gallabox asks you to verify your identity first.
 * **Delete** — permanently revoke the key.
+
+Disabling or deleting a key also disconnects any AI assistant connected through [MCP](/mcp/overview) with that key.
 
 <Warning>
 
-Deleting a key takes effect immediately. Any system still using it stops getting responses from Gallabox. Check what the key is connected to before you delete it.
+Deleting a key takes effect immediately. Any system still using it stops getting responses from Gallabox. Check what the key is connected to before you delete it. If you are not sure, disable the key first.
 
 </Warning>
 
@@ -135,7 +201,8 @@ Deleting a key takes effect immediately. Any system still using it stops getting
 <Check>Use **Restricted** or **Read only** scope unless the system genuinely needs to change everything.</Check>
 <Check>Store the secret key in a password manager or a secrets store, never in a shared document or chat.</Check>
 <Check>Delete keys for tools you no longer use.</Check>
-<Check>If a secret key is ever exposed, delete that key straight away and create a replacement.</Check>
+<Check>Rotate each secret before it expires, and keep an eye on the reminder emails.</Check>
+<Check>If a secret key is ever exposed, rotate it straight away and tick **Revoke the old secret immediately**. To stop the key completely, disable it.</Check>
 
 ## FAQs
 
@@ -146,21 +213,27 @@ The **API key** is the public identifier — it says which key is being used, an
 </Accordion>
 
 <Accordion title="I lost the secret key. Can I see it again?">
-No. Delete the key, create a new one, and update every system that used the old key. This is deliberate — a secret that can be looked up later is a secret that can be stolen later.
+No. [Rotate the secret](#rotate-a-secret) to get a new one, then update every system that uses the key. This is deliberate — a secret that can be looked up later is a secret that can be stolen later.
 </Accordion>
 
 <Accordion title="Why does Gallabox ask for two-factor verification every time?">
-Creating an API key grants standing access to your account that does not expire on its own. Gallabox always asks you to verify, even if you verified earlier in the same session.
+Creating a key, rotating its secret, and enabling a disabled key all give out access to your account. Gallabox always asks you to verify, even if you verified earlier in the same session.
 </Accordion>
 
-<Accordion title="Does deleting the user who created a key break the key?">
-Yes. An API key runs with the access of the user who created it. If that person is removed from the account, requests using their key stop working.
-
-Create keys under an account that will outlast any one team member — and when someone leaves, check whether any keys were created by them before you remove their access.
+<Accordion title="What happens to a key when the person who created it is removed from the account?">
+The key keeps working. Their keys move to the person who removed them, and the **Created by** column shows that person from then on.
 </Accordion>
 
 <Accordion title="Do API keys expire?">
-No. A key stays valid until you delete it. That is why it is worth reviewing the list periodically and removing keys for tools you no longer use.
+The key itself does not, but its secret does. See [When a secret expires](#when-a-secret-expires). Rotate the secret to keep the key working.
+</Accordion>
+
+<Accordion title="My integration stopped working and the key shows Expired. What do I do?">
+The secret has passed its expiry date. [Rotate the secret](#rotate-a-secret), then update the integration with the new secret. You can rotate an expired key; that is how you recover it.
+</Accordion>
+
+<Accordion title="Can I rotate a key that someone else created?">
+Yes, if you are an Owner or Admin on the account. The new secret is shown only to you, so share it safely with the person who looks after the systems that use the key.
 </Accordion>
 
 <Accordion title="Can I see what a key has been doing?">
