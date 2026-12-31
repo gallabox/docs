@@ -88,6 +88,8 @@ Each assistant you use, such as Claude and ChatGPT, needs its own connection. Re
 
 To disconnect, remove Gallabox from your assistant's settings.
 
-To cut off access from Gallabox, delete the API key the assistant uses. See [Edit or delete a key](/settings/api-keys#edit-or-delete-a-key). The next time the assistant uses Gallabox, that request fails and the connection ends. Connect again to continue.
+To cut off access from Gallabox, disable or delete the API key the assistant uses. See [Edit, disable or delete a key](/settings/api-keys#edit-disable-or-delete-a-key). The connection ends, and the assistant has to connect again to continue.
 
-Deleting a key also stops every other system that uses it.
+Disabling or deleting a key also stops every other system that uses it.
+
+Rotating the key's secret ends the connection once the old secret stops working. Connect again after you rotate. See [Rotate a secret](/settings/api-keys#rotate-a-secret).
