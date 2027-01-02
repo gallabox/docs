@@ -1,0 +1,114 @@
+---
+title: "Claim your WhatsApp business username"
+sidebarTitle: "Business username"
+description: "What a WhatsApp business username is, the rules for choosing one, and how to fix the errors you may see when you claim it."
+---
+
+{/* DRAFT: Meta-side facts below are taken from Meta's "Business-scoped user IDs" developer doc (business usernames section). Every TODO marks a Gallabox-specific fact that still needs product confirmation. Remove this comment and all TODOs before publishing. */}
+
+> **Who can use this?**
+>
+> - Plan availability: {/* TODO: confirm which Gallabox plans can claim a business username */}
+> - Roles: {/* TODO: confirm which roles can claim or change a username */}
+
+<Info>
+  A business username is a unique name that WhatsApp users can use to find and message your business, instead of your phone number. It is not the same as the username a customer chooses for themselves. For that, see [WhatsApp username (BSUID)](/whatsapp/customer-identity-bsuid).
+</Info>
+
+## What a business username does
+
+- Each WhatsApp business number can have **one** username at a time. No two WhatsApp numbers can share a username.
+- Customers can search for your username to find your business. Meta matches the exact username only.
+- Claiming a username **does not hide your phone number**. Your number still appears in your business profile.
+- In a chat, WhatsApp shows the name in this order: saved contact name, verified business name or Official Business Account name, username, then phone number.
+
+## Before you start
+
+- Your WhatsApp number is connected to Gallabox. See [Connect your WhatsApp number](/whatsapp/connect-your-whatsapp).
+- Your Meta business portfolio has a high enough messaging limit. Meta rejects the claim if it doesn't. See [How your messaging limit grows](/whatsapp/connect-your-whatsapp#how-your-messaging-limit-grows).
+- The number is not also in use on the WhatsApp Business app. If it is, you manage the username from the WhatsApp Business app instead.
+- If the username you want is already used by your Facebook Page or Instagram account, you must link your phone number to that Page or account first. See [Fix a "not linked" error](#fix-a-not-linked-error).
+
+## Choose a username
+
+A username must follow these rules:
+
+- Use only English letters (a–z), numbers (0–9), periods (.), and underscores (_).
+- Use 3 to 35 characters, with at least one letter.
+- Don't start or end with a period, and don't use two periods in a row.
+- Don't start with `www.` or end with a web address ending such as `.com` or `.org`.
+
+Capital letters don't matter, so `MyShop` and `myshop` are the same username. Periods and underscores do matter, so `my.shop`, `my_shop`, and `myshop` are three different usernames.
+
+Meta may also hold a username in reserve for your business. A reserved username is more likely to be approved. You can claim one in WhatsApp Manager or Meta Business Suite.
+
+## Steps
+
+{/* TODO: Confirm the Gallabox claim flow and replace this block with the real steps. Needed: where the user finds the option in Gallabox, what they type or select, what they see after submitting, and whether Gallabox shows the Meta status (approved or reserved). If claiming happens only in Meta, say so and link to the right page. */}
+
+## Fix an error when claiming
+
+<AccordionGroup>
+  <Accordion title="The username is not available">
+    Someone else has already claimed it, it doesn't pass Meta's checks, or it isn't allowed on WhatsApp. Try a different username.
+  </Accordion>
+
+  <Accordion title="The username format is invalid">
+    Check the rules in [Choose a username](#choose-a-username). The most common causes are accented or non-English characters, fewer than 3 characters, or a period at the start or end.
+  </Accordion>
+
+  <Accordion title="The account isn't eligible to request a username">
+    The Meta business portfolio that owns your WhatsApp account needs a higher messaging limit. Grow your limit first, then try again. See [How your messaging limit grows](/whatsapp/connect-your-whatsapp#how-your-messaging-limit-grows).
+  </Accordion>
+
+  <Accordion title="The phone number isn't linked to your Facebook Page or Instagram account" id="fix-a-not-linked-error">
+    This happens when the username you want is already used by your **Facebook Page** or **Instagram account**. Meta only lets you claim it on WhatsApp if your phone number is linked to that same Page or account.
+
+    1. Link your phone number to the Facebook Page or Instagram account that uses the username. You can do this while claiming the username in Meta Business Suite or WhatsApp Manager, or by [adding your number from the Page or account](https://www.facebook.com/business/help/4631406400243963).
+    2. Try claiming the username again.
+
+    To link a number, you need full control of the Page or account, or partial access with the `manage_phone` permission.
+
+    <Note>
+      This error mentions Instagram or Facebook, but you are still claiming a **WhatsApp** username. It is a different task from [connecting an Instagram channel](/instagram/connect-instagram-channel).
+    </Note>
+  </Accordion>
+
+  <Accordion title="The username is already used on another of your numbers">
+    The username is on a different number in the same business portfolio. To move it, repeat the claim and choose to transfer it. The other number loses the username.
+
+    {/* TODO: confirm whether Gallabox offers a transfer option, or whether this must be done in Meta. */}
+  </Accordion>
+
+  <Accordion title="Username feature not available for this number">
+    This number is also used with the WhatsApp Business app. Manage its username from the WhatsApp Business app instead.
+  </Accordion>
+
+  <Accordion title="The number already has a different reserved username">
+    A number can hold only one pending (reserved) username. Set that username, or delete it, before you request a different one.
+  </Accordion>
+
+  <Accordion title="The username was changed too many times">
+    Each number can set a new username up to 2 times in any 14 days. If the username comes back as reserved, the limit is 10 times in 14 days. Deleting a username does not reset the limit. Wait 14 days from your earliest change in that window, then try again.
+  </Accordion>
+</AccordionGroup>
+
+## FAQs
+
+<AccordionGroup>
+  <Accordion title="Does a username hide my business phone number?">
+    No. Your phone number still appears in your business profile.
+  </Accordion>
+
+  <Accordion title="Can I change or delete my username later?">
+    You can change it, within the limit in [The username was changed too many times](#fix-an-error-when-claiming). {/* TODO: confirm how to change or delete in Gallabox. */}
+  </Accordion>
+
+  <Accordion title="When will customers be able to find my username?">
+    {/* TODO: confirm with product and Meta rollout status as of today. Meta's doc says an approved username becomes active once usernames are available in your country. */}
+  </Accordion>
+
+  <Accordion title="Still stuck?">
+    Contact support at support@gallabox.com with your WhatsApp number, the username you tried, and a screenshot of the error.
+  </Accordion>
+</AccordionGroup>
