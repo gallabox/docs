@@ -157,6 +157,7 @@ These usually need Gallabox support or a change in Meta Business Manager — the
 | `10` | Permission was not granted, or was removed, in Meta Business Manager. | Re-check the permissions granted to Gallabox. |
 | `33` | The business phone number has been deleted. | Contact support to reconnect the channel. |
 | `100` | The request included an unsupported or misspelled parameter. | Contact support with the message details. |
+| `100` with the message "Object with ID … does not exist, cannot be loaded due to missing permissions" | Gallabox no longer has access to your WhatsApp account in Meta. This usually happens when Gallabox was removed as a partner. The error can also show as **100 Bad Request**. | 1. In Meta, go to **Business Settings** → **Accounts** → **Messaging accounts**.<br />2. Select your Messaging account and open **Partners**.<br />3. Check that Gallabox is listed.<br />4. If Gallabox isn't listed, [contact Gallabox support](mailto:support@gallabox.com) with your number and a screenshot of the error.<br /><br />See [Incoming messages not reaching Gallabox](/whatsapp/incoming-messages-not-arriving#2-gallabox-was-removed-as-a-partner). |
 | `190` | The Meta access token has expired. | Contact support to refresh the connection. |
 | `200` | API permissions changed or were removed in Meta Business Manager. | Restore the permissions granted to Gallabox. |
 | `131005` | Access denied — permission not granted or removed in Meta Business Manager. | Restore the permissions granted to Gallabox. |
@@ -201,6 +202,22 @@ See [Broadcast analytics](/whatsapp/broadcasts/broadcast-analytics) for delivery
 
 <Accordion title="I want an email when messages fail. Is that possible?">
 Yes. Turn on **Failed Message Email Alert** in your channel's configuration — see [Channel configuration](/whatsapp/channel-configuration).
+</Accordion>
+
+<Accordion title='I see "100 Bad Request" or "Object with ID … does not exist, cannot be loaded due to missing permissions". What does it mean?'>
+Gallabox can't access your WhatsApp account in Meta. This usually means Gallabox was removed as a partner on your account.
+
+To check:
+
+1. In Meta, go to **Business Settings** → **Accounts** → **Messaging accounts**.
+2. Select your Messaging account and open **Partners**.
+3. Check that Gallabox is listed.
+
+If Gallabox isn't listed, [contact Gallabox support](mailto:support@gallabox.com) with your WhatsApp number and a screenshot of the error.
+
+You can also check the status of your channel under your number in **WhatsApp** → **Channel Settings**, and look at the channel logs for more detail.
+
+See [Incoming messages not reaching Gallabox](/whatsapp/incoming-messages-not-arriving#2-gallabox-was-removed-as-a-partner) for more.
 </Accordion>
 
 <Accordion title="The error says it came from Meta. Can Gallabox fix it?">
